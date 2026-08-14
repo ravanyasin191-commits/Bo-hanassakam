@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زۆرم خۆشدەوێیت</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#050812;
+  font-family:
+    "Noto Sans Arabic",
+    "Noto Kufi Arabic",
+    Arial,
+    sans-serif;
+}
+
+body{
+  position:relative;
+  color:white;
+}
+
+/* ================= BACKGROUND ================= */
+
+.scene{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 25%, #6d217d 0%, transparent 28%),
+    radial-gradient(circle at 15% 75%, #174c5c 0%, transparent 32%),
+    radial-gradient(circle at 90% 70%, #3d1257 0%, transparent 35%),
+    linear-gradient(180deg,#080b1b 0%,#24103c 48%,#062a32 100%);
+}
+
+/* stars */
+.stars,
+.stars2,
+.stars3{
+  position:absolute;
+  inset:0;
+  background-repeat:repeat;
+  pointer-events:none;
+}
+
+.stars{
+  opacity:.7;
+  background-image:
+    radial-gradient(circle,#fff 1px,transparent 1.5px);
+  background-size:83px 91px;
+  animation:moveStars 35s linear infinite;
+}
+
+.stars2{
+  opacity:.45;
+  background-image:
+    radial-gradient(circle,#d9baff 1px,transparent 1.5px);
+  background-size:127px 119px;
+  animation:moveStars 55s linear infinite reverse;
+}
+
+.stars3{
+  opacity:.35;
+  background-image:
+    radial-gradient(circle,#fff 1px,transparent 1px);
+  background-size:43px 57px;
+  animation:twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes moveStars{
+  from{transform:translateY(0)}
+  to{transform:translateY(100px)}
+}
+
+@keyframes twinkle{
+  from{opacity:.15}
+  to{opacity:.6}
+}
+
+/* ================= PARTICLES ================= */
+
+.particles{
+  position:absolute;
+  left:50%;
+  top:52%;
+  width:110%;
+  height:52%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+
+.particle{
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#ff77c9;
+  box-shadow:0 0 8px #ff4bb7;
+  animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0) scale(.8);
+    opacity:.35;
+  }
+  50%{
+    transform:translateY(-25px) scale(1.4);
+    opacity:1;
+  }
+}
+
+/* ================= HEARTS ================= */
+
+.hearts{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  color:#ff4fae;
+  font-size:20px;
+  filter:
+    drop-shadow(0 0 5px #ff3e9e)
+    drop-shadow(0 0 12px rgba(255,50,160,.7));
+  animation:
+    heartFloat 7s linear infinite,
+    heartPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes heartFloat{
+  0%{
+    transform:translateY(110vh) rotate(0deg);
+    opacity:0;
+  }
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{
+    transform:translateY(-20vh) rotate(20deg);
+    opacity:0;
+  }
+}
+
+@keyframes heartPulse{
+  0%,100%{scale:.85}
+  50%{scale:1.15}
+}
+
+/* ================= TITLE ================= */
+
+.title{
+  position:absolute;
+  top:16%;
+  left:50%;
+  transform:translateX(-50%);
+  width:95%;
+  text-align:center;
+  z-index:10;
+}
+
+.title h1{
+  display:inline-block;
+  padding:5px 18px 10px;
+  font-size:clamp(28px,8vw,48px);
+  font-weight:900;
+  color:#eaffff;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 12px #9d5cff,
+    0 0 28px #b42dff,
+    0 0 45px #ff44d4;
+  animation:titleGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow{
+  from{
+    filter:brightness(.9);
+  }
+  to{
+    filter:brightness(1.3);
+  }
+}
+
+/* decorative ring around title */
+
+.title::before,
+.title::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  width:82%;
+  height:30px;
+  border-top:2px solid rgba(255,255,255,.25);
+  border-radius:50%;
+  transform:translateX(-50%);
+}
+
+.title::before{
+  top:-12px;
+}
+
+.title::after{
+  bottom:-15px;
+  transform:translateX(-50%) rotate(180deg);
+}
+
+/* ================= PLANET ================= */
+
+.planet-area{
+  position:absolute;
+  top:51%;
+  left:50%;
+  width:250px;
+  height:250px;
+  transform:translate(-50%,-50%);
+  z-index:5;
+}
+
+.planet{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  overflow:hidden;
+
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(27,9,110,.95) 0px,
+      rgba(27,9,110,.95) 12px,
+      rgba(88,32,186,.9) 13px,
+      rgba(88,32,186,.9) 20px,
+      rgba(19,37,111,.9) 21px,
+      rgba(19,37,111,.9) 27px
+    );
+
+  box-shadow:
+    inset -35px -20px 55px rgba(0,0,0,.8),
+    inset 30px 20px 55px rgba(87,210,220,.25),
+    0 0 10px #704fff,
+    0 0 25px #5930ff,
+    0 0 60px rgba(75,42,255,.8);
+}
+
+.planet::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:
+    radial-gradient(
+      circle at 70% 35%,
+      rgba(255,225,154,.45),
+      transparent 22%
+    ),
+    linear-gradient(
+      120deg,
+      transparent 35%,
+      rgba(111,255,242,.25),
+      transparent 65%
+    );
+  mix-blend-mode:screen;
+}
+
+.planet::after{
+  content:"";
+  position:absolute;
+  inset:-4px;
+  border-radius:50%;
+  border:2px solid rgba(127,116,255,.8);
+  box-shadow:
+    0 0 20px #674fff,
+    inset 0 0 15px #4f39ff;
+}
+
+/* orbit rings */
+
+.orbit{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:370px;
+  height:125px;
+  border:1px solid rgba(200,190,255,.35);
+  border-radius:50%;
+  transform:
+    translate(-50%,-50%)
+    rotate(-10deg);
+  box-shadow:0 0 12px rgba(130,100,255,.25);
+}
+
+.orbit:nth-child(2){
+  width:440px;
+  height:165px;
+  transform:
+    translate(-50%,-50%)
+    rotate(17deg);
+}
+
+.orbit:nth-child(3){
+  width:520px;
+  height:210px;
+  transform:
+    translate(-50%,-50%)
+    rotate(-25deg);
+}
+
+.orbit:nth-child(4){
+  width:600px;
+  height:250px;
+  transform:
+    translate(-50%,-50%)
+    rotate(8deg);
+}
+
+/* ================= PLANET TEXT ================= */
+
+.planet-text{
+  position:absolute;
+  left:50%;
+  top:54%;
+  width:170px;
+  transform:translate(-50%,-50%) rotate(-12deg);
+  z-index:4;
+  color:rgba(255,255,255,.72);
+  font-size:13px;
+  line-height:2.5;
+  text-align:center;
+  text-shadow:0 0 5px #fff;
+}
+
+/* ================= MESSAGE ================= */
+
+.message{
+  position:absolute;
+  z-index:20;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:min(88%,430px);
+  padding:28px 23px 25px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(17,18,55,.68),
+      rgba(8,27,52,.72)
+    );
+
+  border:1px solid rgba(190,170,255,.22);
+  border-radius:18px;
+
+  box-shadow:
+    0 0 25px rgba(105,55,255,.25),
+    inset 0 0 25px rgba(255,255,255,.025);
+
+  backdrop-filter:blur(5px);
+
+  opacity:0;
+  visibility:hidden;
+  transition:
+    opacity .7s ease,
+    visibility .7s ease;
+}
+
+.message.show{
+  opacity:1;
+  visibility:visible;
+}
+
+.message h2{
+  text-align:center;
+  color:#fff;
+  font-size:24px;
+  margin-bottom:15px;
+  text-shadow:
+    0 0 8px #ff8bdc,
+    0 0 20px #7b4cff;
+}
+
+.message p{
+  color:#eee;
+  font-size:16px;
+  line-height:2.15;
+  text-align:center;
+  text-shadow:0 0 5px rgba(255,255,255,.4);
+}
+
+.close{
+  display:block;
+  width:170px;
+  margin:22px auto 0;
+  padding:10px 20px;
+  border:1px solid rgba(255,120,220,.35);
+  border-radius:10px;
+  background:rgba(115,31,125,.35);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* ================= BUTTON ================= */
+
+.open-btn{
+  position:absolute;
+  bottom:35px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:30;
+
+  width:54px;
+  height:54px;
+  border-radius:50%;
+
+  background:rgba(95,65,150,.45);
+  border:1px solid rgba(255,255,255,.2);
+
+  color:#fff;
+  font-size:20px;
+
+  box-shadow:
+    0 0 15px rgba(140,70,255,.5);
+
+  backdrop-filter:blur(5px);
+  cursor:pointer;
+
+  animation:buttonPulse 2s infinite;
+}
+
+@keyframes buttonPulse{
+  0%,100%{
+    box-shadow:0 0 12px rgba(150,80,255,.35);
+  }
+  50%{
+    box-shadow:0 0 30px rgba(220,70,255,.8);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:600px){
+
+  .planet-area{
+    width:205px;
+    height:205px;
+    top:52%;
+  }
+
+  .orbit{
+    width:300px;
+    height:100px;
+  }
+
+  .orbit:nth-child(2){
+    width:350px;
+    height:135px;
+  }
+
+  .orbit:nth-child(3){
+    width:420px;
+    height:170px;
+  }
+
+  .orbit:nth-child(4){
+    width:490px;
+    height:210px;
+  }
+
+  .title{
+    top:17%;
+  }
+
+  .title h1{
+    font-size:31px;
+  }
+
+  .message{
+    width:88%;
+    padding:23px 18px;
+  }
+
+  .message p{
+    font-size:14px;
+  }
+}
+
+@media(min-width:700px){
+  .planet-area{
+    width:280px;
+    height:280px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+
+  <div class="particles" id="particles"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <!-- TITLE -->
+  <div class="title">
+    <h1>زۆرم خۆشدەوێیت</h1>
+  </div>
+
+  <!-- PLANET -->
+  <div class="planet-area">
+
+    <div class="orbit"></div>
+    <div class="orbit"></div>
+    <div class="orbit"></div>
+    <div class="orbit"></div>
+
+    <div class="planet">
+
+      <div class="planet-text">
+        خۆشم دەوێیت<br>
+        بە دڵ و گیان<br>
+        هەموو کاتێک
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MESSAGE -->
+  <div class="message" id="message">
+
+    <h2>بۆ تۆ نامەی دڵم...❤️</h2>
+
+    <p>
+      زۆرم خۆشدەوێیت<br>
+      و هەمیشە لە دڵمدا دەبیت 🌙✨<br>
+      تۆ ئەو کەسەیت کە ژیانم جوانتر دەکەیت ❤️<br>
+      هەر ڕۆژێک کە تۆم لەگەڵم بیت<br>
+      دنیام پڕ لە خۆشییە 🌸⭐
+    </p>
+
+    <button class="close" onclick="closeMessage()">
+      × داخستن
+    </button>
+
+  </div>
+
+  <button class="open-btn" onclick="openMessage()">
+    ♡
+  </button>
+
+</div>
+
+<script>
+
+/* ================= PARTICLES ================= */
+
+const particles = document.getElementById("particles");
+
+for(let i=0;i<520;i++){
+
+  const p=document.createElement("span");
+
+  p.className="particle";
+
+  p.style.left=Math.random()*100+"%";
+  p.style.top=(15+Math.random()*85)+"%";
+
+  const size=1+Math.random()*3;
+
+  p.style.width=size+"px";
+  p.style.height=size+"px";
+
+  p.style.animationDelay=(Math.random()*7)+"s";
+  p.style.animationDuration=(3+Math.random()*7)+"s";
+
+  if(Math.random()>.55){
+    p.style.background="#ff9bdc";
+    p.style.boxShadow="0 0 9px #ff4fba";
+  }
+
+  particles.appendChild(p);
+}
+
+
+/* ================= HEARTS ================= */
+
+const hearts=document.getElementById("hearts");
+
+const symbols=["♥","❤","💗","💖","💕","🌸"];
+
+for(let i=0;i<75;i++){
+
+  const h=document.createElement("span");
+
+  h.className="heart";
+
+  h.innerHTML=symbols[
+    Math.floor(Math.random()*symbols.length)
+  ];
+
+  h.style.left=Math.random()*100+"%";
+
+  h.style.fontSize=
+    (10+Math.random()*18)+"px";
+
+  h.style.animationDelay=
+    (-Math.random()*8)+"s";
+
+  h.style.animationDuration=
+    (5+Math.random()*7)+"s";
+
+  hearts.appendChild(h);
+}
+
+
+/* ================= MESSAGE ================= */
+
+function openMessage(){
+
+  document
+    .getElementById("message")
+    .classList.add("show");
+
+}
+
+function closeMessage(){
+
+  document
+    .getElementById("message")
+    .classList.remove("show");
+
+}
+
+
+/* ================= AUTO EFFECT ================= */
+
+setInterval(()=>{
+
+  const h=document.createElement("span");
+
+  h.className="heart";
+  h.innerHTML="❤";
+
+  h.style.left=(30+Math.random()*40)+"%";
+  h.style.fontSize=(12+Math.random()*14)+"px";
+  h.style.animationDuration=(5+Math.random()*4)+"s";
+
+  hearts.appendChild(h);
+
+  setTimeout(()=>{
+    h.remove();
+  },9000);
+
+},700);
+
+</script>
+
+</body>
+</html>
